@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 прыгай 🌸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🌸 かわいいランナー 🌸</h1>
+            <div class="score-board">
+                <div class="score">Очки: <span id="score">0</span></div>
+                <div class="high-score">Рекорд: <span id="highScore">0</span></div>
+            </div>
+        </div>
+        
+        <div class="game-area" id="gameArea">
+            <div class="ground"></div>
+            <div class="character" id="character">
+                <div class="face">
+                    <div class="eye left-eye"></div>
+                    <div class="eye right-eye"></div>
+                    <div class="mouth"></div>
+                    <div class="cheek left-cheek">◕</div>
+                    <div class="cheek right-cheek">◕</div>
+                </div>
+            </div>
+            <div class="obstacle" id="obstacle"></div>
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+            <div class="cherry-blossom sb1">🌸</div>
+            <div class="cherry-blossom sb2">🌸</div>
+            <div class="cherry-blossom sb3">🌸</div>
+        </div>
+        
+        <div class="controls">
+            <button class="jump-btn" id="jumpBtn">Прыжок (Пробел)</button>
+            <div class="instructions">
+                <p>Нажмите ПРОБЕЛ или кнопку для прыжка!</p>
+            </div>
+        </div>
+        
+        <div class="game-over" id="gameOver">
+            <h2>Проиграл</h2>
+            <p>Ваш счет: <span id="finalScore">0</span></p>
+            <button class="restart-btn" id="restartBtn">Играть снова 🌸</button>
+        </div>
+        
+        <div class="start-screen" id="startScreen">
+            <h2>🌸 Добро пожаловать! 🌸</h2>
+            <p>Помогите мне убежать!</p>
+            <button class="start-btn" id="startBtn">Начать игру ✨</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

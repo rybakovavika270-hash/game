@@ -1,0 +1,303 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 50%, #ffd1dc 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 800px;
+    max-width: 95vw;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(255, 182, 193, 0.5);
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    color: #ff69b4;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+    margin-bottom: 10px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.2em;
+    color: #ff1493;
+    font-weight: bold;
+}
+
+.game-area {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(to bottom, #ffe4e6 0%, #ffb6c1 100%);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #ff69b4;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(to top, #ffb6c1, #ffc0cb);
+    border-top: 3px solid #ff69b4;
+}
+
+.character {
+    position: absolute;
+    bottom: 60px;
+    left: 100px;
+    width: 80px;
+    height: 80px;
+    transition: transform 0.1s;
+}
+
+.character.jumping {
+    /* Анимация прыжка управляется через JavaScript */
+    transition: none;
+}
+
+.face {
+    width: 100%;
+    height: 100%;
+    background: #ffb6c1;
+    border-radius: 50%;
+    position: relative;
+    border: 3px solid #ff69b4;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+}
+
+.eye {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border-radius: 50%;
+    top: 30%;
+}
+
+.left-eye {
+    left: 25%;
+}
+
+.right-eye {
+    right: 25%;
+}
+
+.mouth {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    border: 2px solid #ff1493;
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cheek {
+    position: absolute;
+    color: #ff69b4;
+    font-size: 20px;
+    top: 40%;
+}
+
+.left-cheek {
+    left: 5%;
+}
+
+.right-cheek {
+    right: 5%;
+}
+
+.obstacle {
+    position: absolute;
+    bottom: 60px;
+    right: -50px;
+    width: 35px;
+    height: 45px;
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(255, 20, 147, 0.4);
+}
+
+/* Движение препятствия управляется через JavaScript */
+
+.cloud {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 40px;
+    animation: float 10s infinite ease-in-out;
+}
+
+.cloud1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.cloud2 {
+    top: 10%;
+    left: 50%;
+    animation-delay: 2s;
+}
+
+.cloud3 {
+    top: 15%;
+    left: 80%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-20px) translateX(20px); }
+}
+
+.cherry-blossom {
+    position: absolute;
+    font-size: 30px;
+    animation: fall 5s infinite linear;
+    opacity: 0.7;
+}
+
+.sb1 {
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.sb2 {
+    left: 60%;
+    animation-delay: 1.5s;
+}
+
+.sb3 {
+    left: 40%;
+    animation-delay: 3s;
+}
+
+@keyframes fall {
+    from {
+        top: -50px;
+        transform: rotate(0deg);
+    }
+    to {
+        top: 450px;
+        transform: rotate(360deg);
+    }
+}
+
+.controls {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.jump-btn {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+}
+
+.jump-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(255, 105, 180, 0.6);
+}
+
+.jump-btn:active {
+    transform: translateY(0);
+}
+
+.instructions {
+    margin-top: 10px;
+    color: #ff1493;
+    font-size: 0.9em;
+}
+
+.game-over, .start-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.5);
+    z-index: 100;
+    display: none;
+}
+
+.game-over.active, .start-screen.active {
+    display: block;
+}
+
+.game-over h2, .start-screen h2 {
+    color: #ff69b4;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.game-over p, .start-screen p {
+    color: #ff1493;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.restart-btn, .start-btn {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+    transition: transform 0.2s;
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+}
+
+.restart-btn:hover, .start-btn:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+    
+    .game-area {
+        height: 300px;
+    }
+    
+    .character {
+        width: 60px;
+        height: 60px;
+    }
+}
